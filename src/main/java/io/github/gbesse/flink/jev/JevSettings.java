@@ -8,8 +8,11 @@ record JevSettings(String endpoint, String model, String question, double thresh
                    int maxInputBytes, int timeoutMs, int maxCalls) implements Serializable {
   void validate() {
     URI uri = URI.create(endpoint);
-    boolean local = "http".equals(uri.getScheme()) && Set.of("127.0.0.1", "localhost").contains(uri.getHost());
-    if (!"https".equals(uri.getScheme()) && !local) throw new IllegalArgumentException("Jev endpoint must use HTTPS");
+    boolean local = "http".equals(uri.getScheme()) && uri.getHost() != null
+        && Set.of("127.0.0.1", "localhost").contains(uri.getHost());
+    if (uri.getHost() == null || (!"https".equals(uri.getScheme()) && !local)) {
+      throw new IllegalArgumentException("URL Jev invalide / Invalid Jev endpoint / URL Jev no válida");
+    }
     if (model == null || model.isBlank() || question == null || question.isBlank()
         || !Double.isFinite(threshold) || threshold < 0.5 || threshold > 1
         || maxInputBytes < 1 || maxInputBytes > 32768

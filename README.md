@@ -91,3 +91,12 @@ FR : Refuser les rétractions et mises à jour non INSERT avant appel et consomm
 EN: Reject non-INSERT changelog rows before Flink provider calls and budget consumption.
 
 ES: Rechazar filas de cambios no INSERT antes de llamadas y consumo de presupuesto Flink.
+
+
+## Mise à jour / Update / Actualización
+
+La configuration refuse les URL sans hôte avant la première requête, avec un diagnostic explicite.
+
+Reject hostless URLs during Flink endpoint validation.
+
+Rechazar URL sin host al validar el endpoint de Flink.
